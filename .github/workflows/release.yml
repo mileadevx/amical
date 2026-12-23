@@ -547,7 +547,7 @@ jobs:
     name: Create Release
     needs: build
     if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: write
 
@@ -879,7 +879,7 @@ jobs:
     name: Publish preview release
     needs: build
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/preview/')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: write
 
