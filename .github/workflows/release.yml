@@ -21,7 +21,7 @@ on:
 jobs:
   build:
     name: Build ${{ matrix.os == 'macos' && 'macOS' || 'Windows' }} (${{ matrix.arch }})
-    runs-on: ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.runner }}
     strategy:
       matrix:
         include:
@@ -547,7 +547,7 @@ jobs:
     name: Create Release
     needs: build
     if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: write
 
@@ -879,7 +879,7 @@ jobs:
     name: Publish preview release
     needs: build
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/preview/')
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: write
 
